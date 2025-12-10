@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+<style>
+  /* colors */
+  .samsung .colors {
+    padding: 40px 24px;
+    display: grid;
+    gap: 32px;
+  }
+  .samsung .colors .panel_block {
+    display: grid;
+    gap: 10px;
+    text-align: center;
+  }
+  .samsung .colors .colors_panel {
+    width: 150px;
+    margin: 0 auto;
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 8px;
+    border-radius: 30px;
+    background-color: #313131;
+    border: 1px solid rgba(34, 25, 25, .4);
+  }
+  .samsung .colors .colors_panel .switcher {
+    border-radius: 100%;
+    width: 40px;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    height: 40px;
+  }
+  .samsung .colors .colors_panel .selected {
+    border: 1px solid #197ae5;
+  }
+  .samsung .colors .colors_panel .switcher_color {
+    border-radius: 100%;
+    width: 28px;
+    height: 28px;
+  }
+  .samsung .colors .colors_panel .switcher:nth-child(1) .switcher_color {
+    background: #d9d9d6;
+  }
+  .samsung .colors .colors_panel .switcher:nth-child(2) .switcher_color {
+    background: #8e9fbc;
+  }
+  .samsung .colors .colors_panel .switcher:nth-child(3) .switcher_color {
+    background: #4a4a4d;
+  }
+  @media screen and (min-width:666px) {
+    .samsung .colors {
+      padding: 44px 80px;
+      gap: 40px;
+    }
+    .samsung .colors .colors_item {
+      padding: 0 100px;
+    }
+    .samsung .colors .panel_block {
+      grid-template-columns: none;
+      text-align: center;
+      gap: 16px;
+    }
+  }
+  @media screen and (min-width:1024px) {
+    .samsung .colors {
+      padding: 60px 96px;
+      gap: 60px;
+    }
+    .samsung .colors .colors_item {
+      padding: 0 200px;
+    }
+  }
+  @media screen and (min-width:1366px) {
+    .samsung .colors {
+      padding: 80px 160px;
+      gap: 60px;
+    }
+    .samsung .colors .colors_item {
+      padding: 0 300px;
+    }
+    .samsung .colors .panel_block {
+      gap: 24px;
+    }
+    .samsung .colors .colors_panel {
+      width: 180px;
+      border-radius: 50px;
+      padding: 15px;
+    }
+    .samsung .colors .colors_panel .switcher_color {
+      width: 40px;
+      height: 40px;
+    }
+    .samsung .colors .colors_panel .selected {
+      border: 2px solid #197ae5;
+    }
+  }
+</style>
+  <div class="samsung">
+<div class="colors">
+      <h3 class="big_title white_text" style="text-align: center; margin-bottom: 0;">Зустрічайте нашу блискучу лінійку3
+      </h3>
+      <div class="colors_block">
+        <div class="colors_item image-container colors_item_active" id="image1"><img alt="" src="https://i.citrus.world/uploads/content/product-photos/kirsh/774819/opt.galaxy-s25-edge-features-colors-titanium-silver.webp?_t=1761823078" />
+        </div>
+        <div class="colors_item image-container" id="image2"><img alt="" src="https://i.citrus.world/uploads/content/product-photos/kirsh/774819/opt.galaxy-s25-edge-features-colors-titanium-icyblue.webp?_t=1761823078" />
+        </div>
+        <div class="colors_item image-container" id="image3"><img alt="" src="https://i.citrus.world/uploads/content/product-photos/kirsh/774819/opt.galaxy-s25-edge-features-colors-titanium-jetblack.webp?_t=1761823078" />
+        </div>
+      </div>
+      <div class="panel_block">
+        <div class="panel_text buttons_name_block">
+          <p class="description capability__buttons_name white_text">Титановий срібний
+          </p>
+        </div>
+        <div class="colors_panel">
+          <div class="switcher selected capability__button" data-target="1" onclick="showImage(1)">
+            <div class="switcher_color ">
+            </div>
+          </div>
+          <div class="switcher capability__button" data-target="2" onclick="showImage(2)">
+            <div class="switcher_color ">
+            </div>
+          </div>
+          <div class="switcher capability__button" data-target="3" onclick="showImage(3)">
+            <div class="switcher_color ">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // colors
+    showImage(1);
+    function showImage(imageNumber) {
+      var imageTexts = {
+        1: "Титановий срібний",
+        2: "Титановий крижаний блакитний",
+        3: "Титановий глибокий чорний",
+      };
+      var imageContainers = document.getElementsByClassName("image-container");
+      for (var i = 0; i < imageContainers.length; i++) {
+        imageContainers[i].style.display = "none";
+      }
+      var selectedImage = document.getElementById("image" + imageNumber);
+      selectedImage.style.display = "block";
+      var buttons = document.getElementsByClassName("capability__button");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove("selected");
+      }
+      var selectedButton = document.querySelector('[data-target="' + imageNumber + '"]');
+      selectedButton.classList.add("selected");
+      var buttonText = imageTexts[imageNumber];
+      var buttonsName = document.querySelector(".capability__buttons_name");
+      buttonsName.innerHTML = buttonText;
+    }
+  </script>
